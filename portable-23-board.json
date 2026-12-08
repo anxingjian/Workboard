@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "boardId": "workboard-template",
+  "snapshotDate": "1970-01-01",
+  "timezone": "UTC",
+  "language": "en",
+  "snapshotLabel": "Not connected \u2014 no work sources have been read.",
+  "projects": [],
+  "tasks": [],
+  "drafts": [],
+  "sources": [],
+  "coverage": [],
+  "questions": [],
+  "notes": [
+    "No sources configured. This is an empty local board, not a completed source refresh."
+  ],
+  "meetings": [],
+  "updates": [],
+  "updatesCoverage": {
+    "status": "unavailable",
+    "label": "No sources configured",
+    "gaps": [
+      "No original sources have been read."
+    ]
+  },
+  "projectStatusSchemaVersion": 1,
+  "customTaskWork": {}
+}

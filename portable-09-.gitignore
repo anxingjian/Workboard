@@ -1,0 +1,8 @@
+# Initializer adds data/ to this list in personal instances.
+/index.html
+/private/
+/output/
+/assets/previews/
+/assets/people/
+*.candidate-*
+.DS_Store

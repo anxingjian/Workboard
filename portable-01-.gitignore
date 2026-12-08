@@ -1,0 +1,20 @@
+# Release allowlist: never add personal instances or collected evidence.
+/*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/PRIVACY.md
+!/THIRD-PARTY-NOTICES.md
+!/template/
+!/scripts/
+!/tests/
+!/docs/
+!/.github/
+!/workboard-maintenance/
+**/node_modules/
+**/.DS_Store
+**/.env*
+**/private/
+**/output/
+**/*.candidate-*
+/template/index.html
