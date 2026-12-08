@@ -1,94 +1,88 @@
-# Worklens
+# Workboard + Worklens
 
-**Turn scattered updates into clear project context.**
+An offline personal work dashboard **and** agent instructions for keeping it useful.
+This repository now includes the runnable, empty application—not just the maintenance skill.
 
-*An agent skill for evidence-backed progress, decisions, and next actions.*
+## Start with your own agent
 
-Reusable guidance for maintaining an existing offline Workboard — not a complete dashboard application.
+Clone/download this repository, then tell your coding agent (including Copilot in a
+local agent-capable environment):
 
-## Included
+> Read AGENTS.md. Help me initialize my own offline Workboard outside this repository.
+> Ask for my destination, timezone/language and allowed sources together. Use only my
+> authorized accounts. Do not copy anyone else's projects or settings, and do not
+> publish my data or create a schedule unless I ask.
 
-- Progress highlights instead of raw conversations; current project-specific dependencies.
-- Consistent Product memory and Ongoing views, status vocabulary and presentation rules.
-- Evidence-backed work rounds, useful AI preparation, and shared To-do / Next steps records.
-- Focused regression cases, state-preserving saves and safe sharing boundaries.
+No native skill installation is necessary for that workflow. Your agent needs local
+file/terminal access and Node.js 22+. A cloud-only chat cannot write a board onto your
+computer. Installing a skill does **not** grant Microsoft 365, Figma or other access.
 
-## Ruleset update — 2026-11-17
+### Manual quick start
 
-- Current actions stay separate from FYI, preparation logs and historical discussion;
-  project archive does not silently complete a newly confirmed action.
-- Full reading-view language coverage preserves original evidence and editor values.
-- Current status controls, descending Cycle filters, compact Product memory spacing,
-  and navigation / Product radar presentation are documented.
+From the cloned repository (the destination's parent folder must already exist):
 
-These are maintenance instructions for an existing board, not newly bundled application
-code, data, assets or connectors. Later explicit user choices take precedence.
+```sh
+node scripts/init.mjs --dest /absolute/path/to/MyWorkboard --timezone Europe/London --language en
+```
 
-## How Progress summaries work
+Replace the destination/timezone with your own. Languages: `en`, `zh-CN`. With timezone
+omitted the local runtime timezone is used; confirm it on remote computers.
+Open the resulting `MyWorkboard/index.html` directly in your browser. No npm install,
+server, CDN, account, subscription or network connection is required to use the board.
+An existing destination is never overwritten. Each instance has its own random board ID.
 
-**Summarize how a project has changed, not everything people said about it.**
+The initial board is deliberately empty. `1970-01-01` is a **not-read sentinel**, not a
+source check date. Your agent replaces it only after actually reading authorized sources.
+You can also add personal tasks/projects without connecting a source.
 
-The workflow is:
+## Included experience
 
-**Original evidence → project context → reconciled conclusion → curated highlights → relevant next actions**
+- **My work:** To-do, planning, project status, Ongoing Progress, context/details,
+  work-round handoffs, personal notes, custom tasks/projects and ordering.
+- **Daily updates:** source-backed FYI, coverage gaps and source-date history.
+- **Ready to share:** Project highlights and Celebrate Wins text drafts, editable
+  locally; posted/archive flags never send or publish anything.
+- **Product radar:** independent, dated public research and implications.
+- Product memory, source links, light/dark theme, English/Chinese UI, personal
+  backup/import, offline HTML export and personal/source history.
 
-1. **Establish the project and scope.** Match original messages and replies,
-   emails, actual design comments and relevant transcript segments to the
-   specific feature. Shared participants or meetings do not imply shared scope.
-   Notifications and recording links are not substitutes for reading the source.
-2. **Reconcile before summarizing.** Compare new evidence with existing decisions
-   and later replies; merge duplicate accounts of the same event. Keep attribution,
-   dates, supersession, disagreement and uncertainty. A newer message is not
-   automatically more authoritative.
-3. **Select consequential changes.** Capture material design evolution, decisions,
-   review outcomes and important unresolved choices—not acknowledgments, scheduling
-   or raw chat logs. Each highlight has a short English title, a concise account,
-   the actual event date and up to two useful, deduplicated source citations.
-4. **Separate conclusions from actions.** Reconcile existing work before adding
-   tasks. A current action needs evidence, supported ownership and a bounded finish.
-   FYI is not an assignment; missing evidence is a coverage gap, not proof of
-   unfinished work. Preserve personal plans, checks, notes and overrides.
-5. **Use one interpretation across views.** Product memory shows the complete
-   curated timeline. Ongoing shows its latest three highlights, with older
-   highlights under **Earlier progress**. Original evidence remains preserved
-   without being replayed inside expanded Progress.
+The layout and core application come from the same offline board. Personal artwork,
+photos, project imagery, bundled proprietary font binaries and OS-level desktop
+companion/voice integrations are **not included**. System fonts and generic icons are
+used. This is the complete offline web board, not a copy of the owner's computer setup.
+The portable version exposes **Data / backup** directly, without a personal avatar menu.
 
-A proposal is not a decision, a reply is not completed design, positive feedback
-is not formal approval, and design completion is not shipment.
+## What the agent does
 
-The assistant performs evidence-based editorial judgment. An existing board's
-validation scripts can check consistency, citations and saved-state integrity;
-passing those checks does not independently prove factual accuracy or complete
-source coverage. This skill contains guidance, not those scripts or a collector.
+The HTML does not fetch your channels or run an AI model. Your agent reads sources you
+approve, reconciles project context and writes local JSON, then rebuilds with your
+validated personal backup. [Agent setup](AGENTS.md), [data guide](docs/DATA.md), and
+[refresh rules](template/refresh-rules.md) describe that boundary. No owner-specific
+account, channel, project, research topic or schedule is preconfigured.
 
-See [Progress and relevance](workboard-maintenance/references/progress-and-relevance.md)
-and [Work rounds and handoffs](workboard-maintenance/references/work-handoffs.md)
-for the detailed rules. This English overview was added on 2026-11-19; it does not
-represent a new source refresh or a change to the maintained ruleset.
+Worklens (`workboard-maintenance/`) provides the editorial skill: original evidence →
+project context → reconciled conclusion → curated highlights → relevant next actions.
+A reply is not design completion; positive feedback is not approval; completion is not
+shipment. Read its linked references, not only SKILL.md. You may separately install the
+whole directory using your agent's supported skill mechanism. Initialization also copies
+the complete guidance into your private instance's `agent-guidance/` folder.
 
-## Use
+## Back up and maintain
 
-This repository is named **Workboard**. The included skill is **Worklens**.
-The skill directory and technical ID remain `workboard-maintenance` for
-compatibility with existing installations; explicit invocation remains
-`$workboard-maintenance`.
+Browser storage and the HTML file are distinct. Before an agent rebuilds after your
+browser edits, use the board's backup/export controls and give the saved backup to the
+agent. Keep the same board path and identity; do not regenerate an existing instance.
+`daily-check --prepare` only reads embedded state—it does not read your browser storage.
+See [the instance README](template/README.md) for the safe save procedure.
 
-Download or clone this repository. Keep the **entire `workboard-maintenance` directory** together, including `references` and `agents`; do not copy only `SKILL.md`.
+Keep your personal board **outside this repository**. Do not push generated HTML,
+`data/`, `private/`, screenshots, credentials or backups. The tracked `template/data/`
+files are empty release seeds, not a place to collect your work.
 
-Install that directory using your coding assistant’s supported skill-installation method, or ask it to read [`workboard-maintenance/SKILL.md`](workboard-maintenance/SKILL.md) and its relevant references when maintaining your existing board.
+```sh
+node scripts/privacy-check.mjs
+node --test tests/portable.test.mjs
+```
 
-Example request:
-
-> Use Worklens ($workboard-maintenance) to review my Product memory Progress. Keep consequential highlights, reconcile completed or superseded follow-ups, and preserve my personal state and original evidence.
-
-## Not included
-
-- No personal or company project data, source URLs/IDs, messages, avatars or generated board HTML.
-- No account credentials, source connectors, background automation or preconfigured research topics.
-- No runnable dashboard, blank application template or conversational setup implementation.
-
-Each user connects their own authorized accounts and defines their own source registry, projects and research area. Installing this skill does not itself provide Teams, Outlook, Loop or Figma access.
-
-**Never commit your `private` directory, generated board HTML, source registry or history backups to this repository.**
-
-This repository intentionally contains only the generic skill and this introduction. No existing workspace or Git history was copied.
+Tests use temporary synthetic boards and do not need source-account access. See
+[Privacy](PRIVACY.md) for the release boundary and [third-party notices](THIRD-PARTY-NOTICES.md).

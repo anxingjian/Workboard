@@ -13,6 +13,12 @@ Maintain a concise, evidence-backed view of current work without turning the
 source archive into the interface. This skill records the existing Workboard
 contract; do not impose its UI conventions on unrelated products.
 
+## New board setup
+
+In the full Workboard repository, start with root `AGENTS.md` and `scripts/init.mjs`
+for an explicitly requested first installation. This skill alone does not install
+the application or connect accounts. Never initialize over an existing board.
+
 ## Start with the requested scope
 
 1. Read the applicable memory and workspace instructions. Locate the existing

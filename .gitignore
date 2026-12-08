@@ -1,16 +1,20 @@
-# Allow only this documentation package. Never commit live board data.
+# Release allowlist: never add personal instances or collected evidence.
 /*
 !/.gitignore
 !/README.md
+!/AGENTS.md
+!/PRIVACY.md
+!/THIRD-PARTY-NOTICES.md
+!/template/
+!/scripts/
+!/tests/
+!/docs/
+!/.github/
 !/workboard-maintenance/
-/workboard-maintenance/*
-!/workboard-maintenance/SKILL.md
-!/workboard-maintenance/agents/
-!/workboard-maintenance/references/
-/workboard-maintenance/agents/*
-!/workboard-maintenance/agents/openai.yaml
-/workboard-maintenance/references/*
-!/workboard-maintenance/references/progress-and-relevance.md
-!/workboard-maintenance/references/presentation-contract.md
-!/workboard-maintenance/references/safe-changes.md
-!/workboard-maintenance/references/work-handoffs.md
+**/node_modules/
+**/.DS_Store
+**/.env*
+**/private/
+**/output/
+**/*.candidate-*
+/template/index.html
